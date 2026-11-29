@@ -1,0 +1,39 @@
+name: Word of Agent check
+description: Fail the build when search engines or AI assistants are kept out of your site, a page says noindex, or the sitemap breaks.
+author: Word of Agent
+branding:
+  icon: check-circle
+  color: blue
+inputs:
+  site:
+    description: The site to check, for example example.com. It must be in your Word of Agent account.
+    required: true
+  token:
+    description: A Word of Agent API token (Settings › For developers). Keep it in a repository secret.
+    required: true
+  fail-on:
+    description: 'Rules that fail the build, comma separated: crawlers, noindex, sitemap.'
+    default: crawlers,noindex,sitemap
+  crawler-purposes:
+    description: 'Which crawlers count for the crawlers rule: search, ai-search, ai-user, ai-training. Blocking AI training crawlers is a fair choice, so it is left out by default.'
+    default: search,ai-search,ai-user
+  server-refusals:
+    description: Also fail when the server (a firewall or bot blocker) refuses one of those crawlers, not only robots.txt.
+    default: 'true'
+  sitemap-bad-entries-max:
+    description: Fail the sitemap rule when more than this percent of the sitemap URLs checked redirect, fail or say noindex.
+    default: '10'
+  timeout-minutes:
+    description: How long to wait for the check.
+    default: '10'
+  api-url:
+    description: The Word of Agent app.
+    default: https://app.wordofagent.app
+outputs:
+  failures:
+    description: How many problems failed the build.
+  report-url:
+    description: The full result in Word of Agent.
+runs:
+  using: node24
+  main: index.mjs
